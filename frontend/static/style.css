@@ -1,0 +1,153 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #ff6b6b, #ffb347);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 18px;
+}
+
+/* Main container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Voting section */
+.voting-section {
+    text-align: center;
+}
+
+.voting-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Fruit cards */
+.fruit-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.fruit-card {
+    background: white;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.fruit-card:hover {
+    transform: translateY(-8px);
+}
+
+.fruit-icon {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.fruit-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.fruit-card p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* Vote buttons */
+.vote-button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.vote-button:hover {
+    opacity: 0.85;
+}
+
+.apple-button {
+    background: #e63946;
+}
+
+.mango-button {
+    background: #f4a261;
+}
+
+/* Results section */
+.results-section {
+    background: white;
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.results-section h2 {
+    margin-bottom: 15px;
+}
+
+#results {
+    margin-top: 20px;
+    line-height: 2;
+    font-size: 18px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 30px;
+    }
+
+    .voting-section h2 {
+        font-size: 23px;
+    }
+
+    .fruit-card {
+        width: 100%;
+    }
+}

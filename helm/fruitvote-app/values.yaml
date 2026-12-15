@@ -1,0 +1,110 @@
+
+nameOverride: ""
+fullnameOverride: ""
+
+# ServiceAccount settings
+serviceAccount:
+  create: false
+  automount: false
+  name: default
+  annotations: {}
+
+# Frontend configuration
+frontend:
+  replicaCount: 1
+
+  image:
+    repository: fruit-voting-app-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+
+  containerPort: 5000
+
+  service:
+    type: ClusterIP
+    port: 5000
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  readinessProbe:
+    httpGet:
+      path: /
+      port: 5000
+    initialDelaySeconds: 10
+    periodSeconds: 5
+
+  livenessProbe:
+    httpGet:
+      path: /
+      port: 5000
+    initialDelaySeconds: 20
+    periodSeconds: 10
+
+# Backend configuration
+backend:
+  replicaCount: 1
+
+  image:
+    repository: fruit-voting-app-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+
+  containerPort: 5001
+
+  service:
+    type: ClusterIP
+    port: 5001
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: 5001
+    initialDelaySeconds: 10
+    periodSeconds: 5
+
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: 5001
+    initialDelaySeconds: 20
+    periodSeconds: 10
+
+# PostgreSQL configuration
+database:
+  existingSecret: postgres-secret
+
+  config:
+    DB_HOST: postgres-headless
+    DB_NAME: fruitvote
+    DB_USER: fruituser
+    DB_PORT: "5432"
+
+# Existing Envoy Gateway configuration
+gateway:
+  enabled: true
+  name: fruitvote-gateway
+  hostname: fruitvote.local
+
+# Autoscaling configuration
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+
+
+

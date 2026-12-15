@@ -1,0 +1,31 @@
+FruitVote PostgreSQL Helm deployment
+====================================
+
+Release: {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+
+PostgreSQL StatefulSet:
+  postgres
+
+Headless Service:
+  postgres-headless
+  Port: 5432
+
+Persistent Volume Claim:
+  postgres-pvc
+  Existing storage is being reused.
+
+Database Secret:
+  postgres-secret
+  Credentials are managed separately.
+
+Database:
+  fruitvote
+
+To check PostgreSQL status:
+
+  kubectl get statefulset,pods,services,pvc -n {{ .Release.Namespace }}
+
+To connect to PostgreSQL:
+
+  kubectl exec -it postgres-0 -n {{ .Release.Namespace }} -- psql -U fruituser -d fruitvote

@@ -1,0 +1,37 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: fruitvote-route
+  namespace: three-tier-app
+spec:
+  parentRefs:
+    - name: fruitvote-gateway
+      sectionName: https
+
+  hostnames:
+    - fruitvote.local
+
+  rules:
+    # Route API requests to the backend
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /vote
+        - path:
+            type: PathPrefix
+            value: /results
+        - path:
+            type: PathPrefix
+            value: /health
+      backendRefs:
+        - name: backend-service
+          port: 5001
+
+    # Route other requests to the frontend
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: frontend-service
+          port: 5000

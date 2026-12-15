@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FruitVote - Favourite Fruit Voting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🍎 FruitVote 🥭</h1>
+        <p>Vote for your favourite fruit!</p>
+    </header>
+
+    <main class="container">
+
+        <section class="voting-section">
+            <h2>Which fruit do you love the most?</h2>
+            <p class="subtitle">Choose one and cast your vote.</p>
+
+            <div class="fruit-container">
+
+                <div class="fruit-card">
+                    <div class="fruit-icon">🍎</div>
+                    <h3>Apple</h3>
+                    <p>Fresh, sweet and crunchy!</p>
+
+                    <button
+                        type="button"
+                        class="vote-button apple-button"
+                        onclick="castVote('apple')">
+                        Vote for Apple
+                    </button>
+                </div>
+
+                <div class="fruit-card">
+                    <div class="fruit-icon">🥭</div>
+                    <h3>Mango</h3>
+                    <p>Sweet, juicy and delicious!</p>
+
+                    <button
+                        type="button"
+                        class="vote-button mango-button"
+                        onclick="castVote('mango')">
+                        Vote for Mango
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="vote-message" role="status"></p>
+        </section>
+
+        <section class="results-section">
+            <h2>📊 Voting Results</h2>
+            <p>Live voting results from PostgreSQL.</p>
+
+            <div id="results">
+                <p>🍎 Apple: <span id="apple-votes">0</span> votes</p>
+                <p>🥭 Mango: <span id="mango-votes">0</span> votes</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FruitVote | Built with Flask, Docker and Kubernetes</p>
+    </footer>
+
+    <script>
+
+        // Use local backend for Docker Compose.
+        // Use same-origin requests for Kubernetes Ingress.
+        const API_URL = window.location.port === "5000"
+            ? "http://127.0.0.1:5001"
+            : "";
+
+        // Submit a vote
+        async function castVote(fruit) {
+
+            const message = document.getElementById("vote-message");
+
+            message.textContent = "Submitting your vote...";
+
+            try {
+
+                const response = await fetch(`${API_URL}/vote`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fruit: fruit
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Vote submission failed");
+                }
+
+                message.textContent = data.message;
+
+                await loadResults();
+
+            } catch (error) {
+
+                message.textContent = "Error: " + error.message;
+
+                console.error("Voting error:", error);
+
+            }
+        }
+
+
+        // Get voting results from backend
+        async function loadResults() {
+
+            try {
+
+                const response = await fetch(`${API_URL}/results`);
+
+                if (!response.ok) {
+                    throw new Error("Unable to fetch voting results");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("apple-votes").textContent = data.apple;
+                document.getElementById("mango-votes").textContent = data.mango;
+
+            } catch (error) {
+
+                console.error("Results error:", error);
+
+            }
+        }
+
+
+        // Load results when the webpage opens
+        loadResults();
+
+    </script>
+
+</body>
+</html>
+

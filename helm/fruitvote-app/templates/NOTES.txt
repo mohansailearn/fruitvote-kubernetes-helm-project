@@ -1,0 +1,50 @@
+
+FruitVote Helm deployment information
+=====================================
+
+Release: {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+
+Application components:
+
+Frontend Service:
+  {{ include "fruitvote-app.fullname" . }}-frontend
+  Port: {{ .Values.frontend.service.port }}
+
+Backend Service:
+  {{ include "fruitvote-app.fullname" . }}-backend
+  Port: {{ .Values.backend.service.port }}
+
+Database:
+  PostgreSQL is managed separately.
+  Host: {{ .Values.database.config.DB_HOST }}
+  Database: {{ .Values.database.config.DB_NAME }}
+
+{{- if .Values.gateway.enabled }}
+
+Gateway:
+  {{ .Values.gateway.name }}
+
+Application hostname:
+  {{ .Values.gateway.hostname }}
+
+HTTPS URL:
+  https://{{ .Values.gateway.hostname }}
+
+HTTP requests are configured to redirect to HTTPS.
+
+Note:
+  The Gateway and TLS Secret must already exist in the namespace.
+
+{{- else }}
+
+Gateway routes are currently disabled.
+
+To access the frontend directly, run:
+
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "fruitvote-app.fullname" . }}-frontend 8080:{{ .Values.frontend.service.port }}
+
+Then open:
+  http://127.0.0.1:8080
+
+{{- end }}

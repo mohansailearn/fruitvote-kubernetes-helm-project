@@ -1,0 +1,31 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: fruitvote-gateway
+  namespace: three-tier-app
+spec:
+  gatewayClassName: eg
+
+  listeners:
+    # HTTP listener
+    - name: http
+      protocol: HTTP
+      port: 80
+      hostname: fruitvote.local
+      allowedRoutes:
+        namespaces:
+          from: Same
+
+    # HTTPS listener
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: fruitvote.local
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: fruitvote-tls
+      allowedRoutes:
+        namespaces:
+          from: Same

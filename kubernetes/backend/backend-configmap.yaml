@@ -1,0 +1,11 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: three-tier-app
+data:
+  DB_HOST: postgres-headless
+  DB_NAME: fruitvote
+  DB_USER: fruituser
+  DB_PORT: "5432"

@@ -1,0 +1,50 @@
+# PostgreSQL replica configuration
+replicaCount: 1
+
+# PostgreSQL container image
+image:
+  repository: postgres
+  tag: "16"
+  pullPolicy: IfNotPresent
+
+# Existing resource names
+nameOverride: postgres
+fullnameOverride: postgres
+
+# Existing PostgreSQL Secret
+existingSecret: postgres-secret
+
+# Headless Service configuration
+service:
+  name: postgres-headless
+  type: ClusterIP
+  clusterIP: None
+  port: 5432
+
+# Existing persistent storage
+persistence:
+  enabled: true
+  existingClaim: postgres-pvc
+
+# Database initialization ConfigMap
+init:
+  enabled: true
+  configMapName: postgres-init
+  mountPath: /opt/fruitvote/init.sql
+  sql: |
+    CREATE TABLE IF NOT EXISTS votes (
+        id SERIAL PRIMARY KEY,
+        fruit VARCHAR(20) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT valid_fruit
+            CHECK (fruit IN ('apple', 'mango'))
+    );
+
+# PostgreSQL container resources
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
