@@ -12,6 +12,14 @@
 A containerized three-tier voting application built using Flask, PostgreSQL, Docker, Kubernetes, and Helm.
 
 Users can vote for Apple or Mango. Votes are stored persistently in PostgreSQL and displayed through a web interface.
+## Screenshots
+
+![FruitVote voting page](screenshots/working%20page%20of%20friut%20app.png)
+
+![Kubernetes pods](screenshots/kubectl%20pods.png)
+![Kubernetes nodes](screenshots/kubectl%20nodes.png)
+![Docker containers running](screenshots/docker%20ps.png)
+![Database](screenshots/database%20picture.png)
 
 ## Project Overview
 
