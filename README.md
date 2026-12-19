@@ -61,9 +61,6 @@ flowchart TD
 
     J["Kubernetes Secret"] -.-> H
     K["ConfigMap"] -.-> F
-    L["Helm Charts"] -.-> C
-    L -.-> F
-    L -.-> H
 
 ```
 ### Application Request Flow
