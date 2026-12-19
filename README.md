@@ -1,5 +1,14 @@
 # FruitVote – Three-Tier Flask Application on Kubernetes
 
+
+> **FruitVote – Three-Tier Flask Application on Kubernetes**
+>
+> A three-tier Flask application — frontend, REST API backend, and PostgreSQL 16 — containerised with Docker and deployed on Kubernetes (KIND) using custom Helm charts. Routing is handled by Envoy Gateway with Gateway API, TLS termination, and HTTP-to-HTTPS redirection. Vote data is stored on a PersistentVolumeClaim and survives a database pod restart.
+>
+> **Quick start:** `docker compose up --build -d`, then open http://localhost:5000. For Kubernetes, see Helm Deployment below.
+>
+> **Tech:** Flask · PostgreSQL 16 · Docker · Docker Compose · Kubernetes (KIND) · Helm · Envoy Gateway · Gateway API · TLS · Prometheus · Grafana
+
 A containerized three-tier voting application built using Flask, PostgreSQL, Docker, Kubernetes, and Helm.
 
 Users can vote for Apple or Mango. Votes are stored persistently in PostgreSQL and displayed through a web interface.
@@ -418,6 +427,19 @@ Envoy Gateway terminates the TLS connection from the browser. Traffic is forward
 The local development certificate is self-signed and is not intended for production use.
 
 
+## Monitoring with Prometheus and Grafana
+
+I installed the kube-prometheus-stack in the cluster to monitor the application and the cluster itself.
+
+- Prometheus collects metrics from the cluster and the application pods.
+- Grafana is used to view those metrics and check pod health, resource usage, and application availability.
+- I worked through Prometheus and Grafana startup, readiness, and resource issues during setup — checking pod status, events, and logs to find why components were not coming up, and fixing the configuration until they were running.
+
+Add a Grafana screenshot here if you have one, e.g.:
+
+![Grafana dashboard](docs/grafana-dashboard.png)
+
+
 ## Accessing FruitVote from a Windows Browser
 
 For the local VirtualBox and KIND environment, the Gateway Service is accessed through Kubernetes port forwarding.
@@ -501,6 +523,14 @@ After the Pod restarted, previously stored votes were still available.
 This verified that database data persisted through the PVC.
 
 
+## Challenges and Troubleshooting
+
+- **Prometheus / Grafana would not start:** checked pod status and events with `kubectl describe pod` and `kubectl logs`, found readiness and resource issues, and fixed the configuration until both components came up.
+- **Database persistence:** deleted the PostgreSQL pod to test the StatefulSet and PVC. The pod was recreated automatically and previously stored votes were still available.
+- **HTTPS routing:** verified the Gateway, HTTPRoute, and TLS Secret were active with `kubectl get gateway` and `kubectl get httproute`, and confirmed HTTP requests returned a 301 redirect to HTTPS.
+- **Secret hygiene:** database credentials are passed through Kubernetes Secrets and environment variables, never committed to Git. The `.env` file, Secret manifests, and TLS private keys are excluded from Git.
+
+
 ## Security Considerations and Limitations
 
 This project was developed as a local DevOps learning and portfolio project.
@@ -530,5 +560,13 @@ Through this project, I gained practical experience with:
 - Persistent database storage and application validation.
 
 ## Author
-Mohansai
-DevOps Portfolio Project – FruitVote
+
+**Mandalapu Mohan Sai** — Associate Cloud / DevOps Engineer, Hyderabad, India
+
+- LinkedIn: https://linkedin.com/in/mohan-sai-mandalapu-4768b1354
+- GitHub: https://github.com/mohansailearn
+- Portfolio: https://mohansailearn.github.io
+- Email: mohansai9ra8@gmail.com
+
+I am looking for an entry-level DevOps / Cloud Engineer role in India. Feedback on this project is welcome.
+
